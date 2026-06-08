@@ -10,3 +10,9 @@ Thumbs.db
 
 # Dependencies (if added in the future)
 node_modules/
+
+# Versiones alternativas y datos de portfolio (local only)
+versiones/
+PORTFOLIO_DATA.md
+
+.claude/
