@@ -1,5 +1,4 @@
 (function () {
-    const terminalBody = document.getElementById('terminal');
     const output = document.getElementById('interactive-output');
     const promptEl = document.getElementById('interactive-prompt');
     const hiddenInput = document.getElementById('terminal-input');
@@ -8,8 +7,14 @@
     let history = [];
     let histIdx = -1;
 
-    // Click anywhere in the terminal to focus input
-    terminalBody.addEventListener('click', () => hiddenInput.focus());
+    // Enfocar el input solo al pulsar en la zona interactiva (prompt, salida o
+    // pista), nunca en el resto del CV. preventScroll evita que el foco
+    // desplace la página hacia abajo.
+    const hint = document.querySelector('.section-hint');
+    function focusInput() { hiddenInput.focus({ preventScroll: true }); }
+    promptEl.addEventListener('click', focusInput);
+    output.addEventListener('click', focusInput);
+    if (hint) hint.addEventListener('click', focusInput);
 
     // Mirror typed characters to the visible span
     hiddenInput.addEventListener('input', () => {
@@ -129,8 +134,6 @@
         return null;
     }
 
-    // Auto-focus on load
-    hiddenInput.focus();
 })();
 
 /* ── MODAL EDITOR: documentación de proyectos ── */
