@@ -132,3 +132,58 @@
     // Auto-focus on load
     hiddenInput.focus();
 })();
+
+/* ── MODAL EDITOR: documentación de proyectos ── */
+(function () {
+    const overlay = document.getElementById('editor-overlay');
+    if (!overlay) return;
+
+    const content = document.getElementById('editor-content');
+    const filename = document.getElementById('editor-filename');
+    const closeBtn = document.getElementById('editor-close');
+    const closeDot = document.getElementById('editor-close-dot');
+    let lastFocused = null;
+
+    function openDoc(key) {
+        const source = document.getElementById('doc-' + key);
+        if (!source) return;
+        lastFocused = document.activeElement;
+        filename.textContent = source.dataset.file || key;
+
+        // Clonamos el bloque oculto del DOM y mostramos su contenido en el editor.
+        const clone = source.cloneNode(true);
+        clone.removeAttribute('id');
+        clone.classList.remove('hidden');
+        content.innerHTML = '';
+        content.appendChild(clone);
+        content.scrollTop = 0;
+
+        overlay.classList.add('is-open');
+        overlay.setAttribute('aria-hidden', 'false');
+        document.body.style.overflow = 'hidden';
+        content.focus();
+    }
+
+    function closeDoc() {
+        overlay.classList.remove('is-open');
+        overlay.setAttribute('aria-hidden', 'true');
+        document.body.style.overflow = '';
+        if (lastFocused) lastFocused.focus();
+    }
+
+    document.querySelectorAll('.more-info-link').forEach(link => {
+        link.addEventListener('click', e => {
+            e.preventDefault();
+            openDoc(link.dataset.doc);
+        });
+    });
+
+    closeBtn.addEventListener('click', closeDoc);
+    closeDot.addEventListener('click', closeDoc);
+    overlay.addEventListener('click', e => {
+        if (e.target === overlay) closeDoc();
+    });
+    document.addEventListener('keydown', e => {
+        if (e.key === 'Escape' && overlay.classList.contains('is-open')) closeDoc();
+    });
+})();

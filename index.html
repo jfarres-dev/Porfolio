@@ -217,19 +217,13 @@
                     <div class="line"><span class="li">›</span> ASP.NET MVC 5 · C# · SQL Server · ADO.NET · Bootstrap 5 · LM Studio (IA local)</div>
                     <div class="line">&nbsp;</div>
                     <div class="line"><span class="md-h2">## Features</span></div>
-                    <div class="line"><span class="li">›</span> Generador de pergaminos y grimorio de conjuros (consulta del SRD)</div>
-                    <div class="line"><span class="li">›</span> Fichas de PJs y PNJs con HP en tiempo real, condiciones e hitos</div>
-                    <div class="line"><span class="li">›</span> Importación de personajes desde D&amp;D Beyond</div>
-                    <div class="line"><span class="li">›</span> Gestión de campañas con registro de partidas y notas en Markdown</div>
-                    <div class="line"><span class="li">›</span> Asistente IA por campaña: resúmenes, encuentros y dudas de reglas</div>
-                    <div class="line"><span class="li">›</span> Bastiones según reglas D&amp;D 2024 (instalaciones, defensores y tiradas)</div>
-                    <div class="line"><span class="li">›</span> Tablón de misiones tipo kanban con estados y drag &amp; drop</div>
-                    <div class="line"><span class="li">›</span> Tienda con inventario aleatorio, modificadores de precio y objetos propios</div>
-                    <div class="line"><span class="li">›</span> Generador de tesoros y recompensas por CR (individual y alijo)</div>
-                    <div class="line"><span class="li">›</span> Crafteo de pociones y venenos con recetas y tiradas de dados</div>
-                    <div class="line"><span class="li">›</span> Tablas D100 de eventos aleatorios</div>
-                    <div class="line"><span class="li">›</span> Mesa de sonido ambiental con capas de ambiente y música</div>
-                    <div class="line"><span class="li">›</span> Wiki interna con editor Markdown WYSIWYG y árbol de carpetas</div>
+                    <div class="line"><span class="li">›</span> Grimorio de conjuros y generador de pergaminos (SRD)</div>
+                    <div class="line"><span class="li">›</span> Fichas de PJs/PNJs con HP en tiempo real e import de D&amp;D Beyond</div>
+                    <div class="line"><span class="li">›</span> Campañas con asistente IA local (resúmenes, encuentros, reglas)</div>
+                    <div class="line"><span class="li">›</span> Bastiones, tienda, tesoros, pociones y tablas aleatorias</div>
+                    <div class="line"><span class="li">›</span> Wiki interna con editor Markdown WYSIWYG</div>
+                    <div class="line">&nbsp;</div>
+                    <div class="line"><span class="li">›</span> <a href="#" class="more-info-link" data-doc="dmtools">[ + más info ]</a> <span class="dim">— abre la documentación completa</span></div>
                 </div>
                 <div class="line">&nbsp;</div>
             </div>
@@ -299,8 +293,8 @@
             <div class="prompt-line active-prompt" id="interactive-prompt">
                 <span class="prompt-user">joan</span><span class="prompt-at">@</span><span class="prompt-host">dev</span><span class="prompt-colon">:</span><span class="prompt-path">~</span><span class="prompt-dollar">$</span>
                 <span id="typed-text" class="cmd"></span><span class="cursor-blink" id="terminal-cursor">█</span>
+                <input type="text" id="terminal-input" class="terminal-hidden-input" autocomplete="off" autocorrect="off" autocapitalize="off" spellcheck="false" aria-label="terminal interactivo">
             </div>
-            <input type="text" id="terminal-input" class="terminal-hidden-input" autocomplete="off" autocorrect="off" autocapitalize="off" spellcheck="false">
 
             <div id="section-learning" class="hidden">
                 <div class="output-block">
@@ -334,6 +328,124 @@
                 </div>
             </div>
 
+            <!-- ── DOCS ocultas para el modal-editor (se clonan por JS) ── -->
+            <div id="doc-dmtools" class="editor-doc hidden" data-file="dmtools/DOCS.md">
+                <h1># 🎲 DmTools — Panel para Dungeon Master (D&amp;D 5e)</h1>
+                <p class="doc-lead">Herramienta web que centraliza la preparación y la gestión en mesa
+                de una partida de D&amp;D 5e —personajes, campañas, tienda, conjuros y combate—
+                con un asistente IA que corre en local sobre LM Studio.</p>
+
+                <h2>## 🧙 Personajes y combate</h2>
+                <p>Fichas completas de PJs y PNJs con puntos de vida en tiempo real, condiciones,
+                hitos e iniciativa. Importación directa de personajes desde <code>D&amp;D Beyond</code>
+                para no tener que copiar nada a mano.</p>
+                <figure class="doc-figure">
+                    <img src="assets/img/dmtools/personajes.png" alt="Ficha de personaje con HP en tiempo real" class="doc-shot-img"
+                         onerror="this.classList.add('is-missing'); this.nextElementSibling.style.display='flex';">
+                    <div class="doc-shot" style="display:none">📷 Captura pendiente — coloca la imagen en<br><code>assets/img/dmtools/personajes.png</code></div>
+                    <figcaption>Ficha de personaje con HP en tiempo real</figcaption>
+                </figure>
+
+                <h2>## 📜 Grimorio y pergaminos</h2>
+                <p>Consulta del SRD con todos los conjuros filtrables por clase, nivel y escuela,
+                y un generador de pergaminos para entregar a los jugadores como botín.</p>
+                <figure class="doc-figure">
+                    <img src="assets/img/dmtools/grimorio.png" alt="Grimorio de conjuros con filtros del SRD" class="doc-shot-img"
+                         onerror="this.classList.add('is-missing'); this.nextElementSibling.style.display='flex';">
+                    <div class="doc-shot" style="display:none">📷 Captura pendiente — coloca la imagen en<br><code>assets/img/dmtools/grimorio.png</code></div>
+                    <figcaption>Grimorio de conjuros con filtros del SRD</figcaption>
+                </figure>
+
+                <h2>## 🗺️ Campañas + Asistente IA</h2>
+                <p>Cada campaña guarda el registro de partidas y notas en Markdown. El asistente IA,
+                ejecutado en local con LM Studio, genera resúmenes de sesión, propone encuentros
+                equilibrados y resuelve dudas de reglas sin enviar datos a la nube.</p>
+                <ul>
+                    <li>Resúmenes automáticos de cada sesión</li>
+                    <li>Generación de encuentros por nivel del grupo</li>
+                    <li>Consultas de reglas en lenguaje natural</li>
+                </ul>
+                <figure class="doc-figure">
+                    <img src="assets/img/dmtools/ia.png" alt="Asistente IA local por campaña" class="doc-shot-img"
+                         onerror="this.classList.add('is-missing'); this.nextElementSibling.style.display='flex';">
+                    <div class="doc-shot" style="display:none">📷 Captura pendiente — coloca la imagen en<br><code>assets/img/dmtools/ia.png</code></div>
+                    <figcaption>Asistente IA local por campaña</figcaption>
+                </figure>
+
+                <h2>## 🏰 Bastiones, tienda y recompensas</h2>
+                <p>Gestión de bastiones según las reglas de D&amp;D 2024 (instalaciones, defensores y
+                tiradas), tienda con inventario aleatorio y modificadores de precio, generador de
+                tesoros por CR, crafteo de pociones y venenos, y tablas D100 de eventos aleatorios.</p>
+                <figure class="doc-figure">
+                    <img src="assets/img/dmtools/tienda.png" alt="Panel de bastiones y tienda" class="doc-shot-img"
+                         onerror="this.classList.add('is-missing'); this.nextElementSibling.style.display='flex';">
+                    <div class="doc-shot" style="display:none">📷 Captura pendiente — coloca la imagen en<br><code>assets/img/dmtools/tienda.png</code></div>
+                    <figcaption>Panel de bastiones y tienda</figcaption>
+                </figure>
+
+                <h2>## 📚 Wiki interna</h2>
+                <p>Editor Markdown WYSIWYG con árbol de carpetas para organizar el lore del mundo,
+                NPCs y localizaciones. Además, tablón de misiones tipo kanban con drag &amp; drop.</p>
+                <figure class="doc-figure">
+                    <img src="assets/img/dmtools/wiki.png" alt="Wiki interna con editor Markdown" class="doc-shot-img"
+                         onerror="this.classList.add('is-missing'); this.nextElementSibling.style.display='flex';">
+                    <div class="doc-shot" style="display:none">📷 Captura pendiente — coloca la imagen en<br><code>assets/img/dmtools/wiki.png</code></div>
+                    <figcaption>Wiki interna con editor Markdown</figcaption>
+                </figure>
+
+                <h2>## 🎚️ Mesa de sonido</h2>
+                <p>Mesa de sonido ambiental para acompañar la partida en tiempo real: capas
+                independientes de ambiente, efectos y música que se mezclan y controlan desde un
+                único panel para crear la atmósfera de cada escena.</p>
+                <figure class="doc-figure">
+                    <img src="assets/img/dmtools/mesa-sonido.png" alt="Mesa de sonido ambiental con capas de audio" class="doc-shot-img"
+                         onerror="this.classList.add('is-missing'); this.nextElementSibling.style.display='flex';">
+                    <div class="doc-shot" style="display:none">📷 Captura pendiente — coloca la imagen en<br><code>assets/img/dmtools/mesa-sonido.png</code></div>
+                    <figcaption>Mesa de sonido ambiental con capas de audio</figcaption>
+                </figure>
+
+                <h2>## ⚙️ Stack técnico</h2>
+                <ul>
+                    <li>ASP.NET MVC 5 · C# · .NET Framework</li>
+                    <li>SQL Server · ADO.NET</li>
+                    <li>Bootstrap 5 · jQuery · AJAX</li>
+                    <li>LM Studio para la IA local</li>
+                </ul>
+            </div>
+
+        </div>
+    </div>
+
+    <!-- ── MODAL EDITOR: documentación de proyecto ── -->
+    <div class="editor-overlay" id="editor-overlay" aria-hidden="true">
+        <div class="editor-window" role="dialog" aria-modal="true" aria-labelledby="editor-filename">
+            <div class="editor-titlebar">
+                <div class="title-bar-dots">
+                    <span class="tbd tbd-red" id="editor-close-dot"></span>
+                    <span class="tbd tbd-yellow"></span>
+                    <span class="tbd tbd-green"></span>
+                </div>
+                <div class="editor-title">VS Code — <span id="editor-filename">dmtools/DOCS.md</span></div>
+                <button class="editor-close" id="editor-close" aria-label="Cerrar">✕</button>
+            </div>
+            <div class="editor-main">
+                <aside class="editor-sidebar">
+                    <div class="editor-sidebar-head">EXPLORER</div>
+                    <div class="editor-tree-item is-folder">▾ dmtools</div>
+                    <div class="editor-tree-item is-file is-active">📄 DOCS.md</div>
+                    <div class="editor-tree-item is-file">📄 README.md</div>
+                    <div class="editor-tree-item is-folder">▸ src</div>
+                    <div class="editor-tree-item is-folder">▸ assets</div>
+                </aside>
+                <div class="editor-content-wrap">
+                    <div class="editor-tabs">
+                        <span class="editor-tab is-active">📄 DOCS.md <span class="editor-tab-x">●</span></span>
+                    </div>
+                    <article class="editor-content" id="editor-content" tabindex="0">
+                        <!-- contenido inyectado por JS -->
+                    </article>
+                </div>
+            </div>
         </div>
     </div>
 

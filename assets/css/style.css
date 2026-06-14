@@ -205,7 +205,7 @@ body::before {
 .link-out:hover { color: var(--cyan); }
 
 /* ── CURSOR ── */
-.active-prompt { margin-top: 8px; }
+.active-prompt { margin-top: 8px; position: relative; }
 .cursor-blink {
   color: var(--green);
   animation: blink 1s step-end infinite;
@@ -244,13 +244,21 @@ body::before {
 
 .section-hint { margin-top: 12px; }
 
+/* Input real superpuesto sobre la línea del prompt: invisible pero en pantalla,
+   para que el teclado móvil no provoque scroll ni texto invertido. */
 .terminal-hidden-input {
-  position: fixed;
-  left: -9999px;
-  top: -9999px;
-  width: 1px;
-  height: 1px;
-  opacity: 0;
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  border: none;
+  background: transparent;
+  color: transparent;
+  caret-color: transparent;
+  outline: none;
+  font-family: inherit;
+  font-size: 16px; /* >=16px evita el zoom automático en iOS al enfocar */
+  z-index: 2;
 }
 
 /* ── RESPONSIVE ── */
@@ -263,4 +271,240 @@ body::before {
 
 @media (max-width: 400px) {
   .line, .prompt-line { font-size: 10px; }
+}
+
+/* ── MORE INFO LINK ── */
+.more-info-link {
+  color: var(--yellow);
+  text-decoration: none;
+  font-weight: 500;
+  border-bottom: 1px dashed rgba(255,215,0,0.4);
+  transition: color 0.2s, border-color 0.2s;
+  cursor: pointer;
+}
+.more-info-link:hover {
+  color: var(--green);
+  border-bottom-color: var(--green);
+}
+
+/* ── EDITOR MODAL ── */
+.editor-overlay {
+  position: fixed;
+  inset: 0;
+  z-index: 1000;
+  display: none;
+  align-items: center;
+  justify-content: center;
+  padding: 24px;
+  background: rgba(0,0,0,0.72);
+  backdrop-filter: blur(3px);
+}
+.editor-overlay.is-open {
+  display: flex;
+  animation: fadeInUp 0.2s ease both;
+}
+
+.editor-window {
+  width: 100%;
+  max-width: 1000px;
+  height: 86vh;
+  display: flex;
+  flex-direction: column;
+  background: var(--terminal-bg);
+  border: 1px solid var(--border);
+  box-shadow:
+    0 0 0 1px rgba(0,255,136,0.05),
+    0 40px 100px rgba(0,0,0,0.85),
+    0 0 80px rgba(0,255,136,0.04);
+  overflow: hidden;
+}
+
+.editor-titlebar {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 10px 14px;
+  background: #1a1a1a;
+  border-bottom: 1px solid var(--border);
+  user-select: none;
+}
+.editor-title {
+  flex: 1;
+  text-align: center;
+  font-size: 12px;
+  color: #666;
+}
+.editor-title span { color: var(--cyan); }
+.editor-close {
+  background: none;
+  border: none;
+  color: #888;
+  font-size: 14px;
+  cursor: pointer;
+  padding: 2px 8px;
+  transition: color 0.2s;
+}
+.editor-close:hover { color: var(--red); }
+#editor-close-dot { cursor: pointer; }
+
+.editor-main {
+  flex: 1;
+  display: flex;
+  min-height: 0;
+}
+
+/* sidebar / file tree */
+.editor-sidebar {
+  width: 200px;
+  flex-shrink: 0;
+  background: #131313;
+  border-right: 1px solid var(--border);
+  padding: 10px 0;
+  overflow-y: auto;
+}
+.editor-sidebar-head {
+  font-size: 10px;
+  letter-spacing: 1px;
+  color: var(--dim);
+  padding: 4px 14px 10px;
+}
+.editor-tree-item {
+  font-size: 12px;
+  color: #999;
+  padding: 4px 14px 4px 18px;
+  cursor: default;
+  white-space: nowrap;
+}
+.editor-tree-item.is-folder { color: var(--cyan); }
+.editor-tree-item.is-file:hover { background: rgba(255,255,255,0.03); }
+.editor-tree-item.is-active {
+  background: rgba(0,255,136,0.07);
+  color: var(--green);
+  border-left: 2px solid var(--green);
+  padding-left: 16px;
+}
+
+.editor-content-wrap {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+}
+
+/* tabs */
+.editor-tabs {
+  display: flex;
+  background: #161616;
+  border-bottom: 1px solid var(--border);
+}
+.editor-tab {
+  font-size: 12px;
+  color: #999;
+  padding: 8px 16px;
+  border-right: 1px solid var(--border);
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+.editor-tab.is-active {
+  background: var(--terminal-bg);
+  color: var(--white);
+  border-top: 1px solid var(--green-dim);
+}
+.editor-tab-x { color: var(--green); font-size: 9px; }
+
+/* content */
+.editor-content {
+  flex: 1;
+  overflow-y: auto;
+  padding: 28px 36px 48px;
+  font-size: 13px;
+  line-height: 1.8;
+  color: var(--white);
+  outline: none;
+}
+.editor-content h1 {
+  color: var(--yellow);
+  font-size: 18px;
+  font-weight: 700;
+  margin-bottom: 6px;
+}
+.editor-content .doc-lead {
+  color: #aaa;
+  margin-bottom: 24px;
+  border-left: 2px solid var(--border);
+  padding-left: 12px;
+}
+.editor-content h2 {
+  color: var(--cyan);
+  font-size: 15px;
+  margin: 30px 0 10px;
+  padding-bottom: 4px;
+  border-bottom: 1px solid var(--border);
+}
+.editor-content p { margin: 0 0 12px; color: #ccc; }
+.editor-content ul { list-style: none; margin: 0 0 12px; }
+.editor-content li { margin-bottom: 6px; padding-left: 18px; position: relative; color: #ccc; }
+.editor-content li::before {
+  content: '›';
+  color: var(--green);
+  position: absolute;
+  left: 2px;
+}
+.editor-content code {
+  background: #1d1d1d;
+  border: 1px solid var(--border);
+  border-radius: 3px;
+  padding: 1px 5px;
+  color: var(--green);
+  font-size: 12px;
+}
+.editor-content a { color: var(--green); text-decoration: underline; }
+.editor-content a:hover { color: var(--cyan); }
+
+/* image figures with placeholder fallback */
+.doc-figure { margin: 16px 0 24px; }
+.doc-figure img {
+  display: block;
+  width: 100%;
+  border: 1px solid var(--border);
+  border-radius: 4px;
+}
+.doc-figure img.is-missing { display: none; }
+.doc-shot {
+  position: relative;
+  width: 100%;
+  aspect-ratio: 16 / 9;
+  border: 1px dashed #333;
+  border-radius: 4px;
+  background:
+    repeating-linear-gradient(45deg, #141414, #141414 12px, #181818 12px, #181818 24px);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: var(--dim);
+  font-size: 12px;
+  text-align: center;
+  padding: 12px;
+}
+.doc-figure figcaption {
+  margin-top: 8px;
+  font-size: 11px;
+  color: var(--dim);
+  text-align: center;
+}
+
+.editor-content::-webkit-scrollbar,
+.editor-sidebar::-webkit-scrollbar { width: 10px; }
+.editor-content::-webkit-scrollbar-thumb,
+.editor-sidebar::-webkit-scrollbar-thumb {
+  background: #2a2a2a;
+  border-radius: 5px;
+}
+
+@media (max-width: 700px) {
+  .editor-overlay { padding: 0; }
+  .editor-window { height: 100vh; max-width: none; }
+  .editor-sidebar { display: none; }
+  .editor-content { padding: 18px 16px 40px; }
 }
